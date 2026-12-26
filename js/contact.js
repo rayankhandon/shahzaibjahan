@@ -10,7 +10,7 @@ window.mountSJContact = function (root) {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const coarse = matchMedia('(pointer: coarse)');
   if(!form || !mail || !copy || !feedback || !copied || !post || !card || !art || !depth) return () => {};
-  const fields = Array.from(form.querySelectorAll('input,textarea'));
+  const fields = Array.from(form.querySelectorAll('input:not([type="hidden"]),textarea'));
   if(fields.length !== 3) return () => {};
   root.dataset.sjcMounted='yes';
   const styled = !root.classList.contains('sjc-basic');
@@ -214,11 +214,15 @@ window.mountSJContact = function (root) {
       const res=await fetch('https://formsubmit.co/ajax/ShahzaibJahan41@gmail.com',{
         method:'POST',
         headers:{'Content-Type':'application/json','Accept':'application/json'},
-        body:JSON.stringify({name,email,message,_subject:'Portfolio enquiry from '+name,_replyto:email,_template:'table'}),
+        body:JSON.stringify({name,email,message,_subject:'Portfolio enquiry from '+name,_replyto:email,_captcha:'false',_template:'table'}),
         signal:controller.signal
       });
       const data=await res.json().catch(()=>({}));
-      if(!res.ok || data.success==='false')throw new Error(data.message||'Failed');
+      if(!res.ok || data.success==='false'){
+        // If FormSubmit requires activation or blocks AJAX, fall back to standard form POST
+        form.submit();
+        return;
+      }
       root.classList.add('sjc-folding');pulse=t;
       clearTimeout(foldTimer);
       foldTimer=setTimeout(()=>root.classList.remove('sjc-folding'),1950);
@@ -226,7 +230,7 @@ window.mountSJContact = function (root) {
       feedback.textContent='Message sent! Thank you, I will reply soon.';
     }catch(err){
       if(err && err.name==='AbortError')return;
-      feedback.textContent='Could not send automatically. Please copy ShahzaibJahan41@gmail.com or click the email link.';
+      form.submit();
     }finally{
       if(submitBtn)submitBtn.disabled=false;
     }
