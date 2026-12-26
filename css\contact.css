@@ -1,0 +1,283 @@
+/* Contact — the stage scales with the available width. No global resets. */
+#contact.sjc{
+ --sjc-theme:1; --ink:#040e35; --blue:#08d6ff; --ice:#e3f6ff; --curve:cubic-bezier(.16,.85,.26,1);
+ --pad:clamp(34px,5vw,68px);
+ isolation:isolate;display:grid;position:relative;overflow:hidden;overflow:clip;
+ width:100%;margin:0;padding:0;color:white;background:#052566;
+ font:400 16px/1.3 DM,"DM Sans",Arial,sans-serif;text-align:left;
+ -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+}
+#contact.sjc *,#contact.sjc *::before,#contact.sjc *::after{box-sizing:border-box}
+#contact.sjc .sjc-atmosphere{
+ position:absolute;inset:0;pointer-events:none;
+ background:linear-gradient(0deg,#001346f0 0%,#00215779 11%,transparent 24%),
+ radial-gradient(ellipse 35% 35% at 24% 78%,#0078f6b0,transparent 93%),
+ radial-gradient(ellipse 52% 84% at 67% 54%,#0087ff 0%,#005fda 42%,#0646a02a 85%,transparent 100%),
+ linear-gradient(112deg,#00286a 0%,#003182 40%,#004699 67%,#012767 100%);
+}
+#contact.sjc .sjc-atmosphere::after{
+ content:"";position:absolute;inset:0;
+ background:radial-gradient(ellipse 45% 46% at 50% 50%,#11c6ff52 0%,transparent 86%);
+ transform:translate3d(15%,-2%,0);
+}
+#contact.sjc .sjc-stage{
+ width:min(100%,1340px);margin:0 auto;position:relative;
+ padding-top:clamp(32px,3.6vw,52px);
+}
+#contact.sjc .sjc-columns{
+ display:grid;position:relative;grid-template-columns:44.2% 51.94%;justify-content:space-between;
+ align-items:center;margin:0 var(--pad)
+}
+#contact.sjc button,#contact.sjc a{
+ color:inherit;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;
+}
+#contact.sjc button{margin:0;font:inherit;background:transparent;padding:0;border:0}
+#contact.sjc svg{display:block;overflow:visible}
+#contact.sjc :is(a,button):focus-visible{outline:3px solid #fff;outline-offset:4px}
+#contact.sjc ::selection{background:#13286e;color:#fff}
+#contact.sjc .sjc-left{min-width:0}
+#contact.sjc #sjc-title{
+ margin:0 0 0 -.025em;font-family:inherit;font-size:clamp(54px,5.55vw,74px);font-weight:700;
+ letter-spacing:-.026em;line-height:.94;color:white;text-align:left;
+ -webkit-text-stroke:.021em currentColor;text-wrap:nowrap;
+}
+#contact.sjc #sjc-title span{color:inherit}
+#contact.sjc #sjc-title .sjc-line{display:block;white-space:nowrap}
+#contact.sjc #sjc-title .sjc-line>span{display:inline-block;vertical-align:top}
+#contact.sjc #sjc-title .sjc-stop{
+ display:inline-block;vertical-align:baseline;color:transparent;font-size:1em;
+ line-height:0;position:relative;overflow:hidden;height:.23em;width:.267em;-webkit-text-stroke:0
+}
+#contact.sjc #sjc-title .sjc-line+.sjc-line{letter-spacing:-.008em}
+#contact.sjc #sjc-title .sjc-stop::after{
+ content:"";position:absolute;left:.032em;bottom:.008em;border-radius:50%;width:.214em;height:.214em;
+ background:#00d1fa;
+}
+#contact.sjc .sjc-invite{
+ color:#fff;font-size:clamp(16px,1.55vw,20px);line-height:1.32;font-weight:400;
+ letter-spacing:-.01em;-webkit-text-stroke:.012em currentColor;
+ margin:16px 0 0;
+}
+#contact.sjc .sjc-links{
+ margin-top:12px;font-size:clamp(16px,1.45vw,19px);letter-spacing:-.033em;
+ font-weight:700;line-height:1.2;display:grid;gap:0;justify-items:start;
+}
+#contact.sjc :is(.sjc-address,.sjc-email,.sjc-network,.sjc-copy){
+ display:inline-flex;align-items:center;gap:.58em;min-height:44px;position:relative;
+}
+#contact.sjc .sjc-email,#contact.sjc .sjc-network{transition:color .25s}
+#contact.sjc .sjc-address{gap:.6em;max-width:100%}
+#contact.sjc :is(.sjc-symbol,.sjc-out,.sjc-foot svg){
+ width:1.44em;height:1.44em;fill:none;flex:none;stroke:currentColor;stroke-width:2.25;
+ stroke-linecap:round;stroke-linejoin:round;
+}
+#contact.sjc .sjc-symbol.sjc-in{fill:currentColor;stroke:none;width:1.44em;height:1.44em}
+#contact.sjc .sjc-out{width:1em;height:1em;margin-left:-.33em;transition:transform .36s var(--curve)}
+#contact.sjc .sjc-copy{justify-content:center;width:max(44px,1.45em);height:max(44px,1.45em);transition:color .24s,transform .36s var(--curve)}
+#contact.sjc .sjc-copy svg{width:1.25em;height:1.25em}
+#contact.sjc .sjc-copy svg g,#contact.sjc .sjc-tick{transition:opacity .18s,transform .35s var(--curve);transform-origin:center}
+#contact.sjc .sjc-tick,#contact.sjc .sjc-copy.is-copied g{opacity:0;transform:scale(.4)}
+#contact.sjc .sjc-copy.is-copied .sjc-tick{opacity:1;transform:none;stroke:#65ffe3;stroke-width:3}
+#contact.sjc .sjc-copied{
+ position:absolute;bottom:100%;right:0;width:max-content;max-width:100%;
+ padding:8px 14px;border-radius:14px;background:#001e59;color:white;
+ font-size:14px;letter-spacing:-.015em;line-height:1.35;
+ z-index:3;box-shadow:0 4px 16px #00144055;pointer-events:none;
+}
+#contact.sjc .sjc-copied:empty{display:none}
+#contact.sjc .sjc-email span{overflow-wrap:anywhere}
+/* The ribbon sits behind both columns. Its canvas only occupies this shallow strip. */
+#contact.sjc .sjc-river{
+ position:absolute;left:50%;width:100vw;transform:translateX(-50%);bottom:72px;height:clamp(128px,12vw,166px);pointer-events:none;
+}
+#contact.sjc .sjc-river>*{position:absolute;inset:0;height:100%;width:100%;display:block;pointer-events:none;max-width:none}
+#contact.sjc .sjc-still{fill:none;stroke:#77f9ff;stroke-width:2;filter:drop-shadow(0 0 5px #0ff)}
+#contact.sjc .sjc-river.has-canvas .sjc-still{display:none}
+#contact.sjc .sjc-art{
+ position:relative;width:clamp(145px,12vw,158px);aspect-ratio:1.028;
+ margin:0 0 0 21%;
+}
+#contact.sjc .sjc-post{position:absolute;inset:0;width:100%;height:100%;display:block;perspective:850px;border-radius:30%}
+#contact.sjc .sjc-depth{
+ display:block;position:absolute;inset:0;transform-style:preserve-3d;
+ transform:rotateY(var(--ry,0deg)) rotateX(var(--rx,0deg)) translateZ(8px);
+}
+#contact.sjc .sjc-glass{height:100%;width:100%;max-width:none;display:block;overflow:visible}
+#contact.sjc .sjc-pool{
+ position:absolute;pointer-events:none;left:-46%;width:192%;height:32%;bottom:-5%;
+ background:radial-gradient(ellipse closest-side,#00eaff99,#008dff66 57%,transparent);
+ mix-blend-mode:screen;
+}
+#contact.sjc .sjc-pool::before,#contact.sjc .sjc-pool::after,#contact.sjc .sjc-pool i{
+ content:"";display:block;position:absolute;inset:0;opacity:.86;
+ background:
+ radial-gradient(ellipse 8% 16% at 73% 44%,white,#40eaff 36%,transparent),
+ radial-gradient(ellipse 9% 12% at 28% 55%,white,#02cdff 30%,transparent),
+ radial-gradient(ellipse 23% 13% at 48% 51%,#45faff,transparent);
+}
+#contact.sjc .sjc-pool::after{
+ inset:-20% 2% -7%;background:repeating-conic-gradient(from 1.3deg,transparent 0deg 8deg,#00cfffaa 17deg,#c6ffff 19deg,transparent 27deg);
+ mask-image:radial-gradient(ellipse closest-side,#000 0%,#0009 52%,transparent 86%);filter:blur(4px);
+}
+#contact.sjc .sjc-pool i{top:37%;height:53%;transform:rotate(-1deg);filter:blur(3px)}
+#contact.sjc .sjc-pool i+i{inset:26% 4% auto -5%;height:40%;transform:rotate(2deg)}
+#contact.sjc .sjc-pool i+i+i{inset:27% -12% auto -2%;height:43%;transform:rotate(-6deg)}
+#contact.sjc .sjc-glint{
+ position:absolute;left:18%;top:27%;height:13%;width:13%;display:block;opacity:0;
+ background:radial-gradient(ellipse closest-side,#fff,#d9ffff94 12%,#04aaff30 62%,transparent);
+}
+#contact.sjc .sjc-glint::after{
+ content:"";position:absolute;inset:6%;background:white;
+ clip-path:polygon(0 50%,44% 45%,50% 0,55% 45%,100% 50%,56% 55%,50% 100%,44% 55%);
+}
+#contact.sjc .sjc-paper{transform-origin:52% 60%;transition:transform .7s var(--curve)}
+#contact.sjc .sjc-inside{opacity:0;transition:opacity .3s}
+#contact.sjc .sjc-ink path{stroke-dasharray:1;stroke-dashoffset:1;opacity:0;transition:stroke-dashoffset .48s var(--curve),opacity .26s}
+#contact.sjc .sjc-ink path.is-marked{stroke-dashoffset:0;opacity:.68}
+#contact.sjc .sjc-beam{opacity:0}
+#contact.sjc:is(.sjc-writing,.sjc-hover) .sjc-paper{transform:translate(0,-10%) rotate(4deg)}
+#contact.sjc:is(.sjc-writing,.sjc-hover,.sjc-folding) .sjc-inside{opacity:1}
+#contact.sjc.sjc-folding .sjc-paper{transform:translate(2%,48%) rotate(-2deg);transition-duration:.6s}
+/* Liquid glass with a lit, beveled edge, inset wells and a movable reflection. */
+#contact.sjc .sjc-card{
+ position:relative;isolation:isolate;border-radius:clamp(26px,2.5vw,34px);overflow:hidden;
+ background:
+ radial-gradient(ellipse 53% 20% at 27% 0%,#ffffff66,transparent 90%),
+ radial-gradient(ellipse 32% 48% at 7% 70%,#b6dbff7d,transparent 100%),
+ linear-gradient(129deg,#bfe9ffcf 0%,#75caffb3 23%,#a6deffbd 49%,#78c5ffbd 75%,#81cfffba);
+ box-shadow:
+  inset 0 2px 1px #ffffffed,inset 1px 0 1px #ecffffdf,inset -1px -1px 1px #c4f5ffb8,
+  inset 0 -4px 8px #e3fdffc4,inset 3px 4px 16px #e5ffff7d,
+  inset -7px -8px 28px #1272be50,0 0 22px #44caff51,0 21px 44px -26px #00164d99;
+ -webkit-backdrop-filter:blur(28px) saturate(1.14);backdrop-filter:blur(28px) saturate(1.14);
+}
+#contact.sjc .sjc-card::before{
+ content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;
+ background:
+ radial-gradient(ellipse 19% 2.6% at 76% 0%,#fff 3%,#eefeffb0 21%,transparent),
+ radial-gradient(ellipse 33% 3% at 36% 100%,#ffffffb8,transparent),
+ radial-gradient(ellipse 3.3% 22% at 0% 44%,#f5ffffac,transparent),
+ radial-gradient(ellipse 24% 32% at var(--cx,86%) var(--cy,5%),#fff5,transparent 100%);
+}
+#contact.sjc .sjc-form{
+ margin:0;display:flex;flex-direction:column;color:var(--ink);position:relative;
+ gap:14px;padding:clamp(22px,2vw,28px) clamp(22px,2.5vw,34px);
+}
+#contact.sjc .sjc-form label{
+ text-align:left;display:grid;gap:6px;font:inherit;margin:0;
+ font-size:clamp(16px,1.3vw,18px);font-weight:700;line-height:1.2;letter-spacing:-.018em;
+}
+#contact.sjc .sjc-form label>span{padding-left:.33em;-webkit-text-stroke:.018em}
+#contact.sjc .sjc-form :is(input,textarea){
+ width:100%;min-width:0;height:44px;margin:0;display:block;appearance:none;
+ padding:0 1em;font:inherit;font-weight:400;font-size:16px;line-height:1.3;
+ color:var(--ink);letter-spacing:-.012em;text-align:left;border-radius:15px;border:none;
+ background:linear-gradient(122deg,#e9f6ff80,#e3f5ffad 43%,#d3ecff8d);
+ box-shadow:inset 0 1.4px 1.4px #fff,inset 1px 0 2px #ffffff94,inset 0 -2px 2px #ffffffa8,
+   inset 0 -7px 14px #fff5,inset 0 5px 16px #ebfaff4a,0 5px 19px #0654a11a;
+ scroll-margin-top:85px;transition:background-color .25s,box-shadow .25s;
+}
+#contact.sjc .sjc-form textarea{height:96px;padding-block:.66em;resize:none}
+#contact.sjc .sjc-form :is(input,textarea)::placeholder{color:#263b63;opacity:.85}
+#contact.sjc .sjc-form :is(input,textarea):focus{
+ outline:0;background-color:#effcff70;
+ box-shadow:inset 0 0 1px 2px white,0 0 0 2px #0753ae,0 0 0 6px #b3f4ffb8,0 4px 19px #1068d659;
+}
+#contact.sjc .sjc-form :is(input,textarea):user-invalid{box-shadow:inset 0 0 1px 1px white,0 0 0 2px #a02342}
+#contact.sjc .sjc-form .sjc-draft{
+ display:flex;align-items:center;position:relative;overflow:hidden;justify-content:center;
+ align-self:center;max-width:100%;padding:0 28px;margin-top:4px;height:46px;min-height:44px;
+ color:white;font-size:16px;font-weight:700;gap:9px;
+ letter-spacing:-.028em;border-radius:999px;
+ background:linear-gradient(172deg,#052772,#001040);box-shadow:0 1px 1px #fff5,inset 0 1px 2px #0063d97a;
+ transition:box-shadow .3s,transform .26s var(--curve);
+}
+#contact.sjc .sjc-draft::before{
+ content:"";position:absolute;inset:0;pointer-events:none;
+ background:linear-gradient(108deg,transparent 30%,#18beff4f 48%,transparent 65%);transform:translateX(-100%);
+ transition:transform .76s var(--curve);
+}
+#contact.sjc .sjc-draft svg{width:20px;height:17px;transition:transform .3s var(--curve)}
+#contact.sjc .sjc-draft:active{transform:scale(.985)}
+#contact.sjc .sjc-feedback{
+ position:static;letter-spacing:-.01em;
+ color:#001c4b;margin:0;font-size:14px;text-align:center;
+}
+#contact.sjc .sjc-feedback:empty{display:none}
+#contact.sjc .sjc-foot{
+ position:relative;display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;
+ color:white;margin:26px var(--pad) 0;
+ font-size:15px;font-weight:700;letter-spacing:-.021em;
+ border-top:1px solid #f3fcff8c;padding:6px 0 9px;gap:5px;
+}
+#contact.sjc .sjc-foot>span{color:inherit;width:auto;margin:0}
+#contact.sjc .sjc-foot a{display:flex;align-items:center;gap:.2em;min-height:44px}
+#contact.sjc .sjc-foot a svg{height:1em;width:1em;stroke-width:2.7;transition:transform .3s var(--curve)}
+@media(hover:hover){
+ #contact.sjc :is(.sjc-email,.sjc-copy,.sjc-network,.sjc-foot a):hover{color:#8bf6ff}
+ #contact.sjc .sjc-copy:hover{transform:scale(1.08)}
+ #contact.sjc .sjc-network:hover svg:last-child{transform:translate(3px,-3px)}
+ #contact.sjc .sjc-draft:hover::before{transform:translateX(100%)}
+ #contact.sjc .sjc-draft:hover{box-shadow:0 9px 20px #00468e40,inset 0 0 16px #0150ad;transform:translateY(-2px)}
+ #contact.sjc .sjc-draft:hover svg{transform:translate(3px,-2px) rotate(-7deg)}
+ #contact.sjc .sjc-foot a:hover svg{transform:translateY(-3px)}
+}
+/* Ambient motion scales with the scene and never moves focus targets. */
+@keyframes sjc-water {0%,100%{transform:translate3d(17%,-5%,0)}50%{transform:translate3d(-17%,12%,0)}}
+@keyframes sjc-bob {0%,100%{transform:translateY(0) rotate(-.45deg)}50%{transform:translateY(-3.25%) rotate(.62deg)}}
+@keyframes sjc-flicker {0%,100%{opacity:.94;transform:scaleX(1)}50%{opacity:.64;transform:scaleX(.9)}}
+@keyframes sjc-sea {0%,100%{transform:skew(-13deg) scale(.96,1.02)}48%{transform:skew(16deg) scale(1.115,.9)}}
+@keyframes sjc-shimmer {0%,70%{transform:translateX(-50%);opacity:0}72%,88%{opacity:.8}94%,100%{transform:translateX(160%);opacity:0}}
+@keyframes sjc-twinkle {0%,16%,30%,91%,100%{opacity:0;transform:scale(.2) rotate(-30deg)}23%{opacity:1;transform:scale(1.4) rotate(9deg)}}
+@keyframes sjc-breathe {0%,100%{filter:drop-shadow(0 0 2px #38eaff33)}50%{filter:drop-shadow(0 0 10px #00d9ff99)}}
+@media(prefers-reduced-motion:no-preference){
+ #contact.sjc.sjc-ready .sjc-atmosphere::after{animation:sjc-water 14s ease-in-out infinite}
+ #contact.sjc.sjc-ready .sjc-glass{animation:sjc-bob 4.7s ease-in-out infinite}
+ #contact.sjc.sjc-ready .sjc-pool{animation:sjc-flicker 4.7s ease-in-out infinite}
+ #contact.sjc.sjc-ready .sjc-pool::after{animation:sjc-sea 5.8s ease-in-out infinite}
+ #contact.sjc.sjc-ready .sjc-beam{animation:sjc-shimmer 5.3s -3s linear infinite}
+ #contact.sjc.sjc-ready .sjc-glint{animation:sjc-twinkle 4.7s linear infinite}
+ #contact.sjc.sjc-ready .sjc-stop{animation:sjc-breathe 3s ease-in-out infinite}
+ #contact.sjc.sjc-idle *,#contact.sjc.sjc-idle *::after,#contact.sjc.sjc-idle *::before{animation-play-state:paused!important}
+}
+/* Keep the floating header clear of the first line on short viewports. */
+#mast~main #contact.sjc{scroll-margin-top:-18px}
+@media(max-width:1000px){
+ #contact.sjc{--pad:4vw}
+ #contact.sjc .sjc-links{font-size:16px}
+ #contact.sjc .sjc-address{gap:3px}
+}
+@media(max-width:850px){
+ #contact.sjc{--pad:clamp(16px,5vw,30px);--mobile-art:clamp(96px,27vw,128px)}
+ #contact.sjc .sjc-stage{padding-top:27px;width:min(100%,600px)}
+ #contact.sjc .sjc-columns{display:flex;flex-direction:column;align-items:stretch;gap:12px}
+ #contact.sjc #sjc-title{font-size:clamp(41px,11.6vw,55px);line-height:.96}
+ #contact.sjc .sjc-invite{font-size:16px;margin-top:12px}
+ #contact.sjc .sjc-links{font-size:clamp(15px,4vw,17px);margin-top:6px;gap:0}
+ #contact.sjc .sjc-email{min-width:0;gap:.45em}
+ #contact.sjc .sjc-copy{flex:none}
+ #contact.sjc .sjc-art{width:var(--mobile-art);aspect-ratio:1;margin:0 auto}
+ #contact.sjc .sjc-river{height:var(--mobile-art);bottom:auto;top:var(--river-y,32%)}
+ #contact.sjc .sjc-card{border-radius:24px}
+ #contact.sjc .sjc-form{gap:11px;padding:18px clamp(16px,4.5vw,24px)}
+ #contact.sjc .sjc-form label{font-size:15px;gap:4px}
+ #contact.sjc .sjc-form :is(input,textarea){font-size:16px;border-radius:13px;padding-inline:12px}
+ #contact.sjc .sjc-form textarea{height:82px}
+ #contact.sjc .sjc-form .sjc-draft{height:44px;padding-inline:24px;margin-top:3px}
+ #contact.sjc .sjc-foot{margin-top:18px;padding:4px 0 max(6px,env(safe-area-inset-bottom));font-size:clamp(12px,3.3vw,14px)}
+ #contact.sjc .sjc-foot a{gap:.15em}
+ #contact.sjc .sjc-atmosphere{background:radial-gradient(ellipse 84% 29% at 52% 38%,#067df8,transparent),linear-gradient(139deg,#002469,#004fba 52%,#001744 98%)}
+}
+@media(max-width:360px){
+ #contact.sjc .sjc-email{font-size:14px;letter-spacing:-.04em}
+ #contact.sjc .sjc-invite{font-size:15px}
+}
+@media(prefers-reduced-motion:reduce){
+ #contact.sjc *,#contact.sjc *::after,#contact.sjc *::before{animation:none!important;transition:none!important}
+ #contact.sjc .sjc-paper{transform:none!important}
+ #contact.sjc .sjc-inside{display:none}
+}
+@media(forced-colors:active){
+ #contact.sjc .sjc-form :is(input,textarea,button),#contact.sjc .sjc-card{border:1px solid ButtonText}
+ #contact.sjc .sjc-river,#contact.sjc .sjc-pool{display:none}
+}

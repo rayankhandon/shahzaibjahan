@@ -1,0 +1,81 @@
+/* Reference page fit. These rules apply to this demo only. */
+#mast .nav-row, .hero .hero-baseline {width:min(80.6%,1800px)}
+/* Center the square SJ mark without nudging the navigation. */
+#mast .monogram {
+  display:flex;
+  align-items:center;
+  justify-content:flex-start;
+  flex:none;
+  align-self:center;
+  min-width:44px;
+  min-height:44px;
+  width:clamp(44px,3.24vw,56px);
+  line-height:0;
+  transition:width .22s ease;
+}
+#mast:not(.scrolled) .monogram {transform:none}
+#mast .monogram img {display:block;width:100%;height:auto;aspect-ratio:1;object-fit:contain}
+#mast.scrolled .monogram {width:44px}
+#mast.scrolled .monogram img {width:38px}
+@media(max-width:840px) {
+  #mast .monogram,#mast.scrolled .monogram {width:44px}
+  #mast .monogram img {width:38px}
+}
+@media(prefers-reduced-motion:reduce){#mast .monogram {transition:none}}
+#mast .nav-row {height:clamp(91px,6.55vw,135px)}
+#mast.scrolled .nav-row {height:72px}
+#navigation a {font-size:clamp(1rem,1.14vw,1.36rem)}
+#mast .nav-end .pill{font-size:clamp(1rem,1.1vw,1.3rem);min-height:clamp(46px,2.88vw,57px)}
+#home.hero {
+  --scene: clamp(522px,43.75vw,1060px);
+  height:calc(var(--scene) + var(--sjg-overlap));
+  min-height:0;
+  max-height:none;
+  background:#030947
+}
+#home .stage { max-width:2410px; width:100%;height:var(--scene);overflow:visible}
+#home .atmosphere {background-color:#040a4f;background-size:100% var(--scene);background-position:50% 0; }
+#home .stage::after {bottom:calc(0px - var(--sjg-overlap));background:linear-gradient(0deg,#04144938,transparent 25%),linear-gradient(28deg,#00053162,transparent 32%)}
+#home .stage .portrait {width:43%;top:7.75%;left:50.4%}
+#home .stage .sj-name {position:absolute; inset:0; width:auto; height:auto; display:block; margin:0;color:#020f39}
+#home .sj-name svg {position:absolute;height:auto}
+#home .sj-first { left:9.245%;width:33.146%;top:22.81% }
+#home .sj-last { left:58.57%;width:32.30%;top:21.78% }
+#home .sjg-offset {position:absolute;inset:0 0 calc(0px - var(--sjg-overlap));z-index:3;pointer-events:none}
+#home .hero-baseline {pointer-events:auto}
+#home .hero-actions {gap:clamp(9px,.63vw,14px)}
+#home .hero-actions .pill {width:clamp(170px,11.85vw,240px);min-height:clamp(46px,3.06vw,61px);padding:12px 20px;font-size:clamp(.94rem,1.05vw,1.25rem)}
+#home .hero-copy p {font-size:clamp(1.25rem,2.32vw,3.25rem);line-height:1.1;letter-spacing:-.052em}
+#home .location {margin-top:clamp(10px,1.1vw,22px);font-size:clamp(.9rem,1vw,1.15rem)}
+@media(min-width:841px) and (max-width:1195px) {
+ #home.hero {--scene:clamp(480px,48vw,525px)}
+ #mast .nav-row, .hero .hero-baseline {width:88%}
+ #home .stage .portrait {width:max(43%,416px);top:11%}
+ #home .sj-first{top:25%}
+ #home .sj-last{top:24.3%}
+ #home .hero-copy p{font-size:2.51vw}
+}
+@media(max-width:840px){
+ #mast .nav-row,#mast.scrolled .nav-row {height:72px;width:90%}
+ #mast .nav-end .pill{min-height:43px;font-size:.93rem}
+ #home.hero {--scene:clamp(660px,86svh,830px);container-type:normal}
+ #home .stage .sj-name {display:flex;justify-content:center;align-items:center;gap:3%;inset:88px 4% auto}
+ #home .stage .sj-name svg {position:static;width:48%}
+ #home .stage .sj-name .sj-last{width:46.8%}
+ #home .stage .portrait {width:min(calc(var(--scene)*.79),138vw);top:calc(79px + 11vw)}
+ #home .stage::after {background:linear-gradient(0deg,#020738 2%,#041049e8 15%,#041962af 26%,transparent 44%)}
+ #home .hero-baseline {width:94%;gap:clamp(16px,2.4svh,24px)}
+ #home .hero-copy p {font-size:clamp(1.6rem,7vw,2.35rem)}
+ #home .hero-actions {gap:10px;justify-content:center;width:100%}
+ #home .hero-actions .pill{width:min(45%,190px);font-size:clamp(.83rem,3.7vw,1rem);padding:12px 6px;gap:7px;min-height:48px}
+ #home .location{font-size:.94rem;margin-top:10px}
+}
+@media(max-width:366px){
+ #home.hero {--scene:clamp(604px,87svh,693px)}
+ #home .hero-actions .pill{width:46%;gap:5px}
+}
+
+@media(prefers-reduced-motion:no-preference){
+ #home .sj-name svg{animation:word-in .75s cubic-bezier(.2,.7,.25,1) backwards}
+ #home .sj-name .sj-last{animation-delay:.09s}
+}

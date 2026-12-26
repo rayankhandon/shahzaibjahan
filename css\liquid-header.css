@@ -1,0 +1,144 @@
+/* Shahzaib Jahan · Only the scrolled header gets a surface.
+   Nimbus UI Waterline, adapted from the supplied guglielmogiannattasio.it component. */
+#mast[data-sjh] .sjh-glass,
+#mast[data-sjh] .sjh-drop,
+#mast[data-sjh] .sjh-water,
+#mast[data-sjh] .sjh-pulse {
+  position:absolute;pointer-events:none;user-select:none;visibility:hidden;
+  opacity:0;transition:opacity .24s ease,visibility 0s .24s;
+}
+#mast[data-sjh] .sjh-glass {
+  inset:0;z-index:-2;overflow:hidden;border-radius:999px;
+  background:linear-gradient(126deg,rgba(255,255,255,.30),rgba(202,230,255,.15) 38%,rgba(255,255,255,.11) 68%,rgba(235,248,255,.27)),rgba(232,244,255,.40);
+  -webkit-backdrop-filter:blur(17px) saturate(150%) brightness(1.06);
+  backdrop-filter:blur(17px) saturate(150%) brightness(1.06);
+  box-shadow:inset 0 1.5px 1px #ffffffed,inset 0 -1.25px 1px #fff9,
+    inset 0 -4px 9px #60aaf42b,inset 0 0 0 1px #fff7,
+    0 13px 30px -13px #0e44843b,0 2px 6px -2px #1750a424;
+}
+#mast[data-sjh] .sjh-glass::before {
+  content:"";position:absolute;inset:0;border-radius:inherit;
+  background:radial-gradient(ellipse 37% 48% at 21% 0%,#fff9,transparent 85%),
+    radial-gradient(ellipse 33% 20% at 82% 102%,#fff8,transparent),
+    linear-gradient(115deg,transparent 9%,#fff2 18%,transparent 33%,transparent 78%,#fff2 88%,transparent 97%);
+}
+#mast[data-sjh] .sjh-glass::after {
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(100px 65px at var(--sjh-x,50%) var(--sjh-y,50%),#ffffff82,transparent);
+  opacity:0;transition:opacity .3s;
+}
+#mast[data-sjh]:not(.scrolled) .sjh-glass {
+  inset:10px auto auto 50%;width:min(80.6%,1024px);height:60px;transform:translateX(-50%);
+}
+@media (min-width:841px) and (max-width:1195px) {
+  #mast[data-sjh]:not(.scrolled) .sjh-glass {width:min(88%,1024px)}
+}
+@media (max-width:840px) {
+  #mast[data-sjh]:not(.scrolled) .sjh-glass {top:8px;width:calc(100% - 24px);height:58px}
+}
+#mast[data-sjh]:not(.scrolled) .sjh-pulse {transition:none}
+#mast[data-sjh] .sjh-glass[data-light]::after {opacity:.9}
+#mast[data-sjh] .sjh-pulse {
+  inset:0;overflow:hidden;border-radius:999px;z-index:-1;
+}
+#mast[data-sjh] .sjh-pulse i {
+  position:absolute;width:32px;height:32px;border-radius:100%;
+  box-shadow:inset 0 0 0 1px #fff9,0 0 2px #96d5ff8a;
+  background:radial-gradient(circle,transparent 54%,#d1edff66 63%,#fff7 68%,transparent 72%);
+}
+#mast[data-sjh] .sjh-pulse b {
+  position:absolute;left:0;top:0;display:block;border-radius:999px;
+  background:radial-gradient(circle at 35% 25%,#fff,#d4eeff8c 38%,#8ac5ff7a 70%,#fbffffcf);
+  box-shadow:0 2px 5px #197ddd40,inset 0 1px 2px #fff;
+}
+#mast[data-sjh] .sjh-water {
+  display:block;left:-14px;top:-14px;max-width:none;z-index:-1;
+}
+#mast[data-sjh] .sjh-drop {
+  z-index:-1;top:50%;left:0;border-radius:999px;
+  box-shadow:inset 0 1.4px 1px #fff,inset 0 -2px 5px #68b8ff54,
+    inset 0 0 0 1px #ffffffbc,0 4px 10px -5px #22599b5c;
+  background:radial-gradient(100% 82% at 34% 0%,#fff9,transparent 75%),
+    linear-gradient(165deg,#f6fcffad,#caeaff82 65%,#e7f6ffa8);
+}
+#mast[data-sjh] .sjh-drop[data-gl] {
+  background:linear-gradient(155deg,#fff4,#7ac6ff25);
+  box-shadow:inset 0 1px .75px #ffffffb3,0 2px 6px -3px #123b7c40;
+}
+#mast[data-sjh] .nav-row {
+  transition:height .30s ease,margin-top .30s ease,padding .30s ease,width .32s ease;
+}
+#mast[data-sjh].scrolled {
+  background:transparent;border-color:transparent;box-shadow:none;pointer-events:none;
+  -webkit-backdrop-filter:none;backdrop-filter:none;
+}
+#mast[data-sjh].scrolled .nav-row {
+  position:relative;z-index:0;pointer-events:auto;
+  margin-top:10px;width:min(80.6%,1024px);height:60px;padding:0 9px 0 23px;
+  border-radius:999px;
+}
+#mast[data-sjh].scrolled .sjh-glass,
+#mast[data-sjh].scrolled .sjh-drop:not([hidden]),
+#mast[data-sjh].scrolled .sjh-pulse,
+#mast[data-sjh].scrolled .sjh-water:not([hidden]) {
+  opacity:1;visibility:visible;transition:opacity .24s ease,visibility 0s;
+}
+#mast[data-sjh] .sjh-drop[hidden],#mast[data-sjh] .sjh-water[hidden] {display:none}
+#mast[data-sjh].scrolled .monogram {justify-content:center}
+#mast[data-sjh].scrolled .monogram img {width:36px}
+#mast[data-sjh].scrolled #navigation a {font-size:16px}
+#mast[data-sjh].scrolled #navigation a[aria-current] {color:#003dba}
+#mast[data-sjh].scrolled #navigation a::after {opacity:0}
+#mast[data-sjh].scrolled .nav-end .pill {
+  min-height:44px;font-size:15px;padding:10px 20px;
+  box-shadow:0 3px 6px #123e7720,inset 0 1.25px 1px #fff3;
+}
+#mast[data-sjh].scrolled .nav-end .pill[aria-current] {
+  background:#104ccc;box-shadow:0 0 0 2px #f7fcffbf,0 3px 9px #124ac045;
+}
+@media (min-width:841px){
+  #mast[data-sjh].scrolled #navigation {gap:clamp(5px,1vw,16px)}
+  #mast[data-sjh].scrolled #navigation a {
+    display:inline-flex;align-items:center;justify-content:center;
+    padding:0 clamp(15px,1.37vw,21px);border-radius:999px;min-height:42px;
+  }
+  #mast[data-sjh].scrolled #navigation a:focus-visible {outline-offset:0}
+}
+@media (min-width:841px) and (max-width:1195px){
+  #mast[data-sjh].scrolled .nav-row {width:min(88%,1024px)}
+}
+@media (min-width:841px) and (max-width:960px){
+  #mast[data-sjh].scrolled #navigation {gap:4px}
+  #mast[data-sjh].scrolled #navigation a {padding-inline:13px}
+  #mast[data-sjh].scrolled .nav-end .pill {padding-inline:16px}
+}
+@media (max-width:840px){
+  #mast[data-sjh].scrolled .nav-row {margin-top:8px;width:calc(100% - 24px);height:58px;padding:0 8px 0 15px}
+  #mast[data-sjh].scrolled .nav-end {gap:7px}
+  #mast[data-sjh].scrolled .nav-end .pill {min-height:42px;padding-inline:16px}
+  #mast[data-sjh].scrolled .menu {width:42px;height:42px;background:#ffffff42;border-color:#ffffffad;box-shadow:0 2px 6px #103e7f1a}
+  #mast[data-sjh].scrolled #navigation {
+    top:calc(100% + 8px);width:100%;padding:8px;z-index:2;
+    border-radius:25px;background:#eaf6ffc9;
+    -webkit-backdrop-filter:blur(22px) saturate(1.35);backdrop-filter:blur(22px) saturate(1.35);
+    box-shadow:inset 0 1px 2px #fff,inset 0 -1px 1px #fff9,0 12px 28px #103e7f2b;
+    max-height:calc(100vh - 86px);max-height:calc(100dvh - 86px);overflow:auto;
+  }
+  #mast[data-sjh].scrolled #navigation a {padding:12px 18px;border:0;border-radius:18px;line-height:1.35}
+  #mast[data-sjh].scrolled #navigation a[aria-current] {
+    background:linear-gradient(150deg,#ffffffbd,#cfebff77);box-shadow:inset 0 1px 2px #fff,0 3px 7px #3567ba1c;
+  }
+  #mast[data-sjh].scrolled #navigation a:focus-visible {outline-offset:-2px}
+}
+@supports not ((backdrop-filter:blur(2px)) or (-webkit-backdrop-filter:blur(2px))) {
+  #mast[data-sjh] .sjh-glass{background:#edf7fff2}
+  @media(max-width:840px){#mast[data-sjh].scrolled #navigation{background:#edf7fffa}}
+}
+@media (prefers-reduced-motion:reduce){
+  #mast[data-sjh] .nav-row,#mast[data-sjh] .sjh-glass,#mast[data-sjh] .sjh-glass::after,#mast[data-sjh] .sjh-drop,#mast[data-sjh] .sjh-pulse,#mast[data-sjh] .sjh-water {transition:none!important}
+}
+@media (forced-colors:active){
+  #mast[data-sjh].scrolled .sjh-glass {background:Canvas;border:1px solid CanvasText}
+  #mast[data-sjh].scrolled #navigation a[aria-current]{text-decoration:underline}
+  #mast[data-sjh].scrolled .sjh-drop,#mast[data-sjh].scrolled .sjh-water {display:none}
+}
