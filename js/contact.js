@@ -203,17 +203,33 @@ window.mountSJContact = function (root) {
     clearTimeout(copyTimer);copyTimer=setTimeout(()=>{copy.classList.remove('is-copied');copied.textContent=''},2100);
     pulse=t;
   });
-  on(form,'submit',e=>{
+  const submitBtn = form.querySelector('.sjc-draft');
+  on(form,'submit',async e=>{
     e.preventDefault();ink();
     if(!form.reportValidity())return;
     const [name,email,message]=fields.map(el=>el.value.trim());
-    const subject='Portfolio enquiry from '+name;
-    const body=message+'\r\n\r\n'+name+'\r\n'+email;
-    root.classList.add('sjc-folding');pulse=t;
-    clearTimeout(foldTimer);
-    foldTimer=setTimeout(()=>root.classList.remove('sjc-folding'),1950);
-    feedback.textContent='Send in your email app. No draft? Copy my email address.';
-    window.location.href=mail.href+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+    if(submitBtn)submitBtn.disabled=true;
+    feedback.textContent='Sending your message...';
+    try{
+      const res=await fetch('https://formsubmit.co/ajax/ShahzaibJahan41@gmail.com',{
+        method:'POST',
+        headers:{'Content-Type':'application/json','Accept':'application/json'},
+        body:JSON.stringify({name,email,message,_subject:'Portfolio enquiry from '+name,_replyto:email,_template:'table'}),
+        signal:controller.signal
+      });
+      const data=await res.json().catch(()=>({}));
+      if(!res.ok || data.success==='false')throw new Error(data.message||'Failed');
+      root.classList.add('sjc-folding');pulse=t;
+      clearTimeout(foldTimer);
+      foldTimer=setTimeout(()=>root.classList.remove('sjc-folding'),1950);
+      form.reset();ink();
+      feedback.textContent='Message sent! Thank you, I will reply soon.';
+    }catch(err){
+      if(err && err.name==='AbortError')return;
+      feedback.textContent='Could not send automatically. Please copy ShahzaibJahan41@gmail.com or click the email link.';
+    }finally{
+      if(submitBtn)submitBtn.disabled=false;
+    }
   });
   return ()=>{
     controller.abort();observer?.disconnect();ro?.disconnect();
