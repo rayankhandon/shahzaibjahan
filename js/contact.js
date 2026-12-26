@@ -211,18 +211,20 @@ window.mountSJContact = function (root) {
     if(submitBtn)submitBtn.disabled=true;
     feedback.textContent='Sending your message...';
     try{
-      const res=await fetch('https://formsubmit.co/ajax/ShahzaibJahan41@gmail.com',{
+      const res=await fetch('https://api.web3forms.com/submit',{
         method:'POST',
         headers:{'Content-Type':'application/json','Accept':'application/json'},
-        body:JSON.stringify({name,email,message,_subject:'Portfolio enquiry from '+name,_replyto:email,_captcha:'false',_template:'table'}),
+        body:JSON.stringify({
+          access_key:'af4a4e73-4de8-4c3c-afda-c17852c2e970',
+          name,email,message,
+          subject:'Portfolio enquiry from '+name,
+          from_name:'Shahzaib Jahan Portfolio',
+          replyto:email
+        }),
         signal:controller.signal
       });
       const data=await res.json().catch(()=>({}));
-      if(!res.ok || data.success==='false'){
-        // If FormSubmit requires activation or blocks AJAX, fall back to standard form POST
-        form.submit();
-        return;
-      }
+      if(!res.ok || !data.success)throw new Error(data.message||'Failed to send');
       root.classList.add('sjc-folding');pulse=t;
       clearTimeout(foldTimer);
       foldTimer=setTimeout(()=>root.classList.remove('sjc-folding'),1950);
@@ -230,7 +232,7 @@ window.mountSJContact = function (root) {
       feedback.textContent='Message sent! Thank you, I will reply soon.';
     }catch(err){
       if(err && err.name==='AbortError')return;
-      form.submit();
+      feedback.textContent=(err&&err.message&&err.message!=='Failed to fetch')?err.message:'Could not send message. Please email ShahzaibJahan41@gmail.com directly.';
     }finally{
       if(submitBtn)submitBtn.disabled=false;
     }
