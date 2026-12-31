@@ -283,7 +283,7 @@ function installLiquidHeader(mast) {
     s.raf=0
     if (!active || disposed || s.reduce || doc.hidden) return
     const busy=s.moving||s.sats.length||Math.abs(s.q-T.q)>.15||Math.abs(s.mouse.s-Number(s.mouse.on))>.01
-    if (!busy && now-lastDraw<31) {s.raf=win.requestAnimationFrame(tick);return}
+    if (!busy && now-lastDraw<15) {s.raf=win.requestAnimationFrame(tick);return}
     const dt=lastFrame?Math.min((now-lastFrame)/1000,1/30):1/60
     lastFrame=lastDraw=now
     step(dt,now)

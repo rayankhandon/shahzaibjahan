@@ -106,7 +106,7 @@ window.mountSJContact = function (root) {
   function step(now){
     if(!active) return;
     frame=requestAnimationFrame(step);
-    if(last && now-last<(narrow?31:15))return;
+    if(last && now-last<15)return;
     const dt=last?Math.min(.075,(now-last)/1000):0;
     last=now;t+=dt;
     if((Math.abs(px-x)+Math.abs(py-y))>.0006){

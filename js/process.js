@@ -227,7 +227,7 @@ function tick(now){
   if(!root.isConnected){cleanup();return}
   if(!last)last=now;
   const elapsed=now-last;
-  if(elapsed>=31){
+  if(elapsed>=14){
     clock+=Math.min(elapsed,100)/1000;
     last=now;
     paint(clock);
