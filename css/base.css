@@ -277,5 +277,3 @@ dialog[open]{animation:appear .23s ease-out both}
 @media(max-width:389px){
  .stage .portrait{top:calc(11cqh + 15vw + 10px)}
 }
-
-#how-i-work,#expertise,#about,#contact{content-visibility:auto;contain-intrinsic-size:auto 760px}
